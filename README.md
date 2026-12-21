@@ -221,7 +221,7 @@ Any exception raised while applying an optimizer, most notably a `ProcessTimedOu
 
 If you want to customize the chain of optimizers you can do so by adding `Optimizer`s manually to an `OptimizerChain`.
 
-Here's an example where we only want `optipng` and `jpegoptim` to be used:
+Here's an example where we only want `pngquant` and `jpegoptim` to be used:
 
 ```php
 use Spatie\ImageOptimizer\OptimizerChain;
