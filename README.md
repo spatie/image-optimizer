@@ -221,7 +221,7 @@ Any exception raised while applying an optimizer, most notably a `ProcessTimedOu
 
 If you want to customize the chain of optimizers you can do so by adding `Optimizer`s manually to an `OptimizerChain`.
 
-Here's an example where we only want `optipng` and `jpegoptim` to be used:
+Here's an example where we only want `pngquant` and `jpegoptim` to be used:
 
 ```php
 use Spatie\ImageOptimizer\OptimizerChain;
@@ -236,19 +236,17 @@ $optimizerChain = (new OptimizerChain)
 
    ->addOptimizer(new Pngquant([
        '--force',
-   ]))
+   ]));
 ```
 
 Notice that you can pass the options an `Optimizer` should use to its constructor.
 
-### Writing a custom optimizers
+### Writing a custom optimizer
 
-Want to use another command line utility to optimize your images? No problem. Just write your own optimizer. An optimizer is any class that implements the `Spatie\ImageOptimizer\Optimizers\Optimizer` interface:
+Want to use another command line utility to optimize your images? No problem. Just write your own optimizer. An optimizer is any class that implements the `Spatie\ImageOptimizer\Optimizer` interface:
 
 ```php
-namespace Spatie\ImageOptimizer\Optimizers;
-
-use Spatie\ImageOptimizer\Image;
+namespace Spatie\ImageOptimizer;
 
 interface Optimizer
 {
@@ -292,6 +290,11 @@ interface Optimizer
      * @return string
      */
     public function getCommand(): string;
+
+    /**
+     * Get the path to the temporary file, if any.
+     */
+    public function getTmpPath(): ?string;
 }
 ```
 
@@ -300,7 +303,7 @@ If you want to view an example implementation take a look at [the existing optim
 You can easily add your optimizer by using the `addOptimizer` method on an `OptimizerChain`.
 
 ``` php
-use Spatie\ImageOptimizer\ImageOptimizerFactory;
+use Spatie\ImageOptimizer\OptimizerChainFactory;
 
 $optimizerChain = OptimizerChainFactory::create();
 
